@@ -1,4 +1,5 @@
 package main
+
 import "fmt"
 
 const NMAX int = 100
@@ -87,14 +88,30 @@ func inputTagihan(t *tagihan) {
 }
 
 func tambahTagihan(A *arrTagihan, n *int) {
-	if *n < NMAX {
-		fmt.Println("\nInput data tagihan baru")
+	var jumlah int
+	var i int
+
+	fmt.Print("Berapa data tagihan yang ingin ditambahkan? ")
+	fmt.Scan(&jumlah)
+
+	if jumlah <= 0 {
+		fmt.Println("Jumlah input tidak valid.")
+		return
+	}
+
+	if *n+jumlah > NMAX {
+		fmt.Println("Kapasitas tidak mencukupi.")
+		fmt.Println("Sisa kapasitas:", NMAX-*n)
+		return
+	}
+
+	for i = 0; i < jumlah; i++ {
+		fmt.Printf("\nInput data tagihan ke-%d\n", i+1)
 		inputTagihan(&A[*n])
 		*n = *n + 1
-		fmt.Println("Data berhasil ditambahkan.")
-	} else {
-		fmt.Println("Data penuh, tagihan tidak bisa ditambahkan.")
 	}
+
+	fmt.Printf("%d data berhasil ditambahkan.\n", jumlah)
 }
 
 func ubahTagihan(A *arrTagihan, n int) {
